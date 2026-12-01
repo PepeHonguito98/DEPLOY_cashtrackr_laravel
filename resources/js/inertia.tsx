@@ -2,7 +2,7 @@
 import { createInertiaApp } from "@inertiajs/react";
 
 createInertiaApp({
-    title: (title) => `CashTrackr - ${title}`,
+    title: (title) => `MobilPro - ${title}`,
     pages: {
         path: "./pages",
         extension: ".tsx",

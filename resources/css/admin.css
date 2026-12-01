@@ -1,0 +1,89 @@
+/*
+ * admin.css — Estilos del panel administrativo (TailAdmin).
+ *
+ * Esta hoja se carga SOLO en las páginas Inertia (layouts/inertia.blade.php).
+ * Las vistas Blade (login, registro, presupuestos) siguen usando app.css,
+ * así que nada de lo que se defina aquí puede romperlas.
+ *
+ * Se tomaron de TailAdmin (src/index.css) únicamente:
+ *   - la fuente Outfit y los colores "brand" (azul de TailAdmin),
+ *   - las sombras "theme",
+ *   - las clases del menú lateral (menu-item-*) y del scroll.
+ */
+@import 'tailwindcss';
+
+@theme {
+    --font-outfit: Outfit, sans-serif;
+
+    --color-brand-50: #ecf3ff;
+    --color-brand-100: #dde9ff;
+    --color-brand-200: #c2d6ff;
+    --color-brand-300: #9cb9ff;
+    --color-brand-400: #7592ff;
+    --color-brand-500: #465fff;
+    --color-brand-600: #3641f5;
+    --color-brand-700: #2a31d8;
+    --color-brand-800: #252dae;
+    --color-brand-900: #262e89;
+    --color-brand-950: #161950;
+
+    --shadow-theme-xs: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    --shadow-theme-md:
+        0px 4px 8px -2px rgba(16, 24, 40, 0.1),
+        0px 2px 4px -2px rgba(16, 24, 40, 0.06);
+    --shadow-theme-lg:
+        0px 12px 16px -4px rgba(16, 24, 40, 0.08),
+        0px 4px 6px -2px rgba(16, 24, 40, 0.03);
+}
+
+@layer base {
+    /* En Tailwind 4 el borde por defecto es currentColor; TailAdmin usa gris claro. */
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+
+    button:not(:disabled),
+    [role='button']:not(:disabled) {
+        cursor: pointer;
+    }
+
+    body {
+        @apply font-outfit bg-gray-50 font-normal text-gray-800;
+    }
+}
+
+/* ---- Menú lateral (copiado de TailAdmin) ---- */
+
+@utility menu-item {
+    @apply relative flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium;
+}
+
+@utility menu-item-active {
+    @apply bg-brand-50 text-brand-500;
+}
+
+@utility menu-item-inactive {
+    @apply text-gray-700 hover:bg-gray-100;
+}
+
+@utility menu-item-icon-active {
+    @apply text-brand-500;
+}
+
+@utility menu-item-icon-inactive {
+    @apply text-gray-500 group-hover:text-gray-700;
+}
+
+@utility custom-scrollbar {
+    &::-webkit-scrollbar {
+        @apply size-1.5;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        @apply rounded-full bg-gray-200;
+    }
+}

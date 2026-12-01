@@ -8,6 +8,7 @@ use App\Http\Controllers\BudgetChatController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\LogoutController;
+use App\Http\Controllers\PanelController;
 use App\Http\Controllers\SubscriptionCheckoutController;
 use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\TicketScanController;
@@ -35,6 +36,9 @@ Route::get('/auth/reset-password/{token}', [ResetPasswordController::class, 'ind
 Route::post('/auth/reset-password', [ResetPasswordController::class, 'store'])->name('password.update');
 
 Route::post('/auth/logout', [LogoutController::class, 'store'])->name('logout.store');
+
+// Panel administrativo MobilPro (Inertia + AdminLayout)
+Route::get('/panel', [PanelController::class, 'index'])->name('panel');
 
 Route::get('email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
     $request->fulfill();
