@@ -25,7 +25,7 @@ class LoginController extends Controller
             return back()->with('error', 'Contraseña incorrecta.');
         }
 
-        return redirect()->route('dashboard');
+        return redirect()->route('panel')->with('success', 'Bienvenido de nuevo, ' . Auth::user()->name . '!');
 
     }
 }

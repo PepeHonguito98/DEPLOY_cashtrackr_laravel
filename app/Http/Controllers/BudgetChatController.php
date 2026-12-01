@@ -13,7 +13,7 @@ class BudgetChatController extends Controller
 {
     public function store(Request $request, Budget $budget)
     {
-        // Lógica para manejar la conversación con el agente de CashTrackr
+        // Lógica para manejar la conversación con el agente de MobilPro
         $messages = $request->input('messages', []);
         $lastMessage = collect($messages)->last();
 

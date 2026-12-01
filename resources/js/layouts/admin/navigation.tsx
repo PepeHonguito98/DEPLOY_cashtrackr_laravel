@@ -10,13 +10,14 @@
  *            false -> la página es Blade: se navega con un enlace normal
  *                     (recarga completa). Inertia no puede mostrar Blade.
  */
-import type { ReactNode } from 'react';
+import { Package } from "lucide-react";
+import type { ReactNode } from "react";
 import {
     LayoutGridIcon,
     LockIcon,
     PieChartIcon,
     UserCircleIcon,
-} from '@/icons';
+} from "@/icons";
 
 export type NavItem = {
     label: string;
@@ -27,26 +28,26 @@ export type NavItem = {
 
 export const navItems: NavItem[] = [
     {
-        label: 'Inicio',
-        route: 'panel',
+        label: "Inicio",
+        route: "panel",
         icon: <LayoutGridIcon className="size-6" />,
         inertia: true,
     },
     {
-        label: 'Presupuestos',
-        route: 'dashboard',
-        icon: <PieChartIcon className="size-6" />,
-        inertia: false, // todavía es una vista Blade de CashTrackr
+        label: "Inventario",
+        route: "panel.inventario",
+        icon: <Package className="size-6" />,
+        inertia: true,
     },
     {
-        label: 'Mi perfil',
-        route: 'settings.profile',
+        label: "Mi perfil",
+        route: "settings.profile",
         icon: <UserCircleIcon className="size-6" />,
         inertia: true,
     },
     {
-        label: 'Contraseña',
-        route: 'settings.password',
+        label: "Contraseña",
+        route: "settings.password",
         icon: <LockIcon className="size-6" />,
         inertia: true,
     },

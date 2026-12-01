@@ -19,7 +19,7 @@
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx'])
         <x-inertia::head>
-            <title>{{ config('app.name', 'CashTrackr') }} - @yield('title')</title>
+            <title>{{ config('app.name', 'MobilPro') }} - @yield('title')</title>
         </x-inertia::head>
 
         <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>

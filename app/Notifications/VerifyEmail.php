@@ -37,7 +37,7 @@ class VerifyEmail extends Notification
         );
 
         return (new MailMessage)
-            ->subject('Confirma tu cuenta en Cashtrackr')
+            ->subject('Confirma tu cuenta en MobilPro')
             ->greeting('¡Hola!')
             ->line('Por favor confirma tu cuenta haciendo clic en el botón de abajo.')
             ->action('Confirmar cuenta', $verificationUrl)
